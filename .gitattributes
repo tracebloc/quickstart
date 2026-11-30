@@ -14,6 +14,7 @@
 .github/workflows/fr-gate.yml linguist-generated=true
 .github/workflows/fr-pass-comment.yml linguist-generated=true
 .github/workflows/kanban-closure-router.yml linguist-generated=true
+.github/workflows/merge-after.yml linguist-generated=true
 .github/workflows/mutation-coverage.yml linguist-generated=true
 .github/workflows/mutation-nightly.yml linguist-generated=true
 .github/workflows/naming-guard.yml linguist-generated=true
