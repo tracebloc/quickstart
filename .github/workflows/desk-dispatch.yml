@@ -230,6 +230,7 @@ on:
       - Add to engineer kanban
       - Code quality
       - Commit hygiene
+      - Merge after
       - Model-zoo paths
       - Mutation coverage
       - Mutation wiring
