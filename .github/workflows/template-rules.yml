@@ -9,6 +9,9 @@ name: Template rules
 
 on:
   pull_request:
+    # Pull requests into develop only: a promotion into staging or main runs only what
+    # its own branch requires, and neither requires this job.
+    branches: [develop]
     # No `ready_for_review`: this job treats a draft like any other pull
     # request, so the draft's own run is already the verdict on its head.
     # Marking the PR ready would only re-run that unchanged head, and beside
