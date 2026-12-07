@@ -9,6 +9,9 @@ name: Mutation wiring
 
 on:
   pull_request:
+    # Pull requests into develop only: a promotion into staging or main runs only what
+    # its own branch requires, and neither requires this job.
+    branches: [develop]
     # No `ready_for_review`: a draft's own run is already the verdict on its head, and
     # beside the cancelling group below a re-run can leave a cancelled run behind.
     types: [opened, reopened, synchronize]
