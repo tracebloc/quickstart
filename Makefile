@@ -1,5 +1,5 @@
 # quickstart: the notebooks' checkers, their mutation rows, and the pre-push hook.
-# CI runs mutation-wiring.yml (`make wiring`) on a pull request; zoo-paths.yml runs
+# CI runs tests.yml (`make wiring`, posted as `Unit tests`) on a pull request; zoo-paths.yml runs
 # `make zoo-paths` on develop pushes and nightly, and records it on a pull request
 # without blocking, so `make check` is the only pre-merge run that can fail on it.
 # The mutation rows (`rows:` in .github/mutation-coverage.yml) run in CI only on the
