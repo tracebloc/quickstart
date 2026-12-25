@@ -39,7 +39,7 @@ _spec.loader.exec_module(checker)
 
 DECL = ".github/mutation-coverage.yml"
 WEEKLY = ".github/workflows/mutation-nightly.yml"
-PR_WIRING = ".github/workflows/mutation-wiring.yml"
+PR_WIRING = ".github/workflows/tests.yml"
 ZOO_PATHS = ".github/workflows/zoo-paths.yml"
 ALONE = "mutation rows run in .github/workflows/mutation-nightly.yml alone"
 COPIED = (".github/", "scripts/")

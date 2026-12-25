@@ -43,4 +43,4 @@ before you push.
 `make mutations` and `make mutation-nightly` read the list from the declaration
 through `scripts/check_mutation_wiring.py --run`, so a row file is added
 there and nowhere else; the same script, run on every pull request by
-mutation-wiring.yml, fails if any other workflow runs a row.
+tests.yml, fails if any other workflow runs a row.
