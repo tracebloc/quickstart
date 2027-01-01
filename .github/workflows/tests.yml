@@ -1,6 +1,10 @@
-name: Mutation wiring
+name: Tests
 
-# Holds where the mutation rows run: weekly in mutation-nightly.yml and in no other
+# THE REPO'S ONE TEST WORKFLOW. Its job posts `Unit tests`, the name every train repo
+# gives its test check. This repo has no unit suite: the job runs `make wiring`, the
+# offline check of its own workflows that `make check` runs too.
+#
+# It holds where the mutation rows run: weekly in mutation-nightly.yml and in no other
 # workflow, so no pull request waits on them. `scripts/check_mutation_wiring.py`'s
 # docstring says how.
 #
@@ -9,9 +13,8 @@ name: Mutation wiring
 
 on:
   pull_request:
-    # Pull requests into develop only: a promotion into staging or main runs only what
-    # its own branch requires, and neither requires this job.
-    branches: [develop]
+    # Every pull request, promotions into staging and main included: the test check
+    # reports on each, and the job takes seconds.
     # No `ready_for_review`: a draft's own run is already the verdict on its head, and
     # beside the cancelling group below a re-run can leave a cancelled run behind.
     types: [opened, reopened, synchronize]
@@ -23,7 +26,7 @@ on:
 concurrency:
   # A pull request's runs supersede each other; a develop push run is keyed by its
   # commit, so a newer push never leaves an earlier commit with no verdict.
-  group: mutation-wiring-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || format('{0}-{1}-{2}', github.ref, github.event_name, github.sha) }}
+  group: tests-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || format('{0}-{1}-{2}', github.ref, github.event_name, github.sha) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -31,6 +34,7 @@ permissions:
 
 jobs:
   mutation-wiring:
+    name: Unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
